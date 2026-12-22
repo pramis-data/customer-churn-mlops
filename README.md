@@ -108,3 +108,7 @@ Raw customer-level datasets, saved production models, Azure configuration files 
 
 The primary AutoML explanation uses model-agnostic permutation SHAP for the complete Voting Ensemble.
 
+
+## Journal-stage evidence reconciliation (December 2026)
+
+The final 94,669-row test archive is the source of truth: `evidence/final_model_comparison/12_final_test_prediction_evidence.csv` (Git blob `ab325799893401708b1db484b37eb0150c1a18fb`). The current journal reconciliation is documented in `evidence/journal_reanalysis/README.md` and `JOURNAL_RELEASE_CANDIDATE.md`. The audit reproduces final metrics, ECE, Brier, expected-profit thresholds, and 300-draw profit-bootstrap summaries and adds regression tests. GitHub Actions additionally replays five-seed threshold cross-fitting against the full archived test prediction file. These analyses are retrospective and **not** independent validation, live intervention evidence, a new model-training run, or proof of Voting Ensemble robustness under shift.
