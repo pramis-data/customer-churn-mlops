@@ -51,7 +51,7 @@ def test_calibration_and_paired_brier_are_source_reproducible():
         for bins in (5,10,20):
             ids = np.minimum((p*bins).astype(int), bins-1)
             ece = sum((ids==k).sum()/len(Y)*abs(p[ids==k].mean()-Y[ids==k].mean()) for k in range(bins) if (ids==k).any())
-            assert ece == pytest.approx(audit["ece"][name][str(bins)], abs=1e-10)
+            assert ece == pytest.approx(audit["ece"]["Voting Ensemble" if name.startswith("Azure") else name][str(bins)], abs=1e-10)
     d=(P.manual_probability.to_numpy()-Y)**2-(P.automl_probability.to_numpy()-Y)**2
     ci=[d.mean()-1.96*d.std(ddof=1)/np.sqrt(len(d)),d.mean()+1.96*d.std(ddof=1)/np.sqrt(len(d))]
     assert ci == pytest.approx(audit["brier_normal_approx_interval"], abs=1e-9)
