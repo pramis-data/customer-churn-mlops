@@ -1,7 +1,7 @@
-model,scenario,threshold,bootstrap_iterations,net_profit_lower_95,net_profit_median,net_profit_upper_95,probability_profit_positive
-Azure AutoML selected model,conservative,1.0,300,0.0,0.0,0.0,0.0
-Azure AutoML selected model,expected,0.33,300,96927.7375,99788.5,102520.25,1.0
-Azure AutoML selected model,optimistic,0.14,300,309503.7,316051.0,323222.4,1.0
-Random Forest,conservative,1.0,300,0.0,0.0,0.0,0.0
-Random Forest,expected,0.64,300,90525.70000000001,93026.50000000001,95988.12500000001,1.0
-Random Forest,optimistic,0.53,300,293668.7,301916.99999999994,310596.1,1.0
+model,scenario,threshold,bootstrap_iterations,net_profit_lower_95,net_profit_median,net_profit_upper_95,probability_profit_positive,bootstrap_method
+Random Forest,conservative,1,300,0,0,0,0,xorshift32-index-bootstrap-seed42
+Random Forest,expected,0.64,300,90494.0625,92942.5,95389.2625,1,xorshift32-index-bootstrap-seed42
+Random Forest,optimistic,0.53,300,294694.2,301867,309304.65,1,xorshift32-index-bootstrap-seed42
+Azure AutoML selected model,conservative,1,300,0,0,0,0,xorshift32-index-bootstrap-seed42
+Azure AutoML selected model,expected,0.33,300,97365.1875,99983.75,102471.3375,1,xorshift32-index-bootstrap-seed42
+Azure AutoML selected model,optimistic,0.15,300,309615.1,316849,324283.85,1,xorshift32-index-bootstrap-seed42
