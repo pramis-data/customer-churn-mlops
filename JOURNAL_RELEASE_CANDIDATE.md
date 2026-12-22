@@ -19,11 +19,16 @@ See `evidence/journal_reanalysis/README.md` and `final_prediction_audit.json`. T
 pip install -r requirements.txt
 pytest -q
 python scripts/validate_evidence.py
-python scripts/journal_profit_crossfit_reanalysis.py --predictions evidence/final_model_comparison/12_final_test_prediction_evidence.csv --output_dir evidence/journal_reanalysis/recomputed
-python scripts/reproduce_profit_bootstrap.py evidence/final_model_comparison/12_final_test_prediction_evidence.csv --out evidence/profit_evaluation/08_bootstrap_profit_intervals.csv
+python scripts/journal_profit_crossfit_reanalysis.py --predictions evidence/final_model_comparison/12_final_test_prediction_evidence.csv --output_dir test-results/journal-replay
+python scripts/reproduce_profit_bootstrap.py evidence/final_model_comparison/12_final_test_prediction_evidence.csv --out test-results/profit-bootstrap-replay.csv
+python scripts/verify_journal_release.py --replay-dir test-results/journal-replay --bootstrap test-results/profit-bootstrap-replay.csv
 ```
 
 Original model registration: `automl-riyadh-safe-v3-rai:1`, parent job `automl-riyadh-safe-v3-rai-01`, child job `automl-riyadh-safe-v3-rai-01_18`. SHAP: Voting Ensemble 100 validation cases, 40 background cases. Synthetic perturbation drift tested **Random Forest only**. Random split is not a temporal holdout.
 
 ## Immutable release gate
-After GitHub CI passes, merge the evidence PR; independently rerun the scripts locally; verify reference/data licensing, authorship and declarations; then use GitHub **Releases → Draft a new release → Choose a tag → Create new tag** targeting the exact merged commit, publishing the release with this note. Cite that exact tag and commit in the journal manuscript. A branch/PR is NOT an immutable release.
+A separate complete archive replay and 21-test run passed on 22 December 2026 (see JOURNAL_AUDIT_2026-12-22.md). After the expanded GitHub CI passes, merge the evidence PR; have the author review the replay and original-source/licensing, authorship and declarations; then use GitHub **Releases → Draft a new release → Choose a tag → Create new tag** targeting the exact merged commit, publishing the release with this note. Cite that exact tag and commit in the journal manuscript. A branch/PR is NOT an immutable release.
+
+
+## Final candidate follow-up
+The 606-row grid, six scenario optima, default comparison, near-optimal ranges, recommendations, archived-score classification/calibration, paired error and fixed-threshold profit bootstrap were independently reproduced. The RF/ensemble top-ten SHAP overlap is 8/10 (earlier 7/10 was the proxy); the stale ensemble original-test row in the drift context was corrected. The frozen full cross-fit outputs are included. Historical training/validation and shifted data, original predictive-bootstrap procedure, fitted models and final executed manual comparison notebook are not bundled; the archived summaries are not a new model run. The manuscript's Section 5.5 validation–test prediction PSI must be corrected to 0.0001434258386548873 per the saved drift evidence before publication. Review and update the manuscript's release URL, exact commit and current CI test count after final release; do not represent a candidate branch as an immutable release.

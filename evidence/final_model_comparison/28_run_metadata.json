@@ -31,7 +31,8 @@
   "manual_shap_probability_method": "direct additive probability",
   "maximum_manual_shap_probability_difference": 1.6142642778049776e-13,
   "mean_manual_shap_probability_difference": 1.5301008203516542e-13,
-  "shared_manual_automl_top_features": [
+  "methodological_note": "Manual candidates were fitted on training data and selected using validation data. Both selected models were evaluated on the same held-out test records at the fixed 0.50 classification threshold. Subsequent profit-threshold optimisation and calibration/cross-fitting reanalyses reused the test predictions retrospectively; these are not independent validation.",
+  "historical_proxy_shared_manual_automl_top_features": [
     "actual_amount_paid_mean",
     "days_since_last_activity",
     "days_since_last_transaction",
@@ -40,5 +41,15 @@
     "transaction_history_days",
     "tx_count"
   ],
-  "methodological_note": "Manual candidate models were fitted on training data and selected using validation data. The selected manual pipeline and the selected Azure AutoML Voting Ensemble pipeline were then evaluated on identical untouched test records. The test set was not used for model selection or threshold optimisation."
+  "shared_manual_automl_top_features": [
+    "actual_amount_paid_mean",
+    "days_since_last_activity",
+    "days_since_last_transaction",
+    "latest_payment_method",
+    "payment_plan_days_mean",
+    "plan_list_price_mean",
+    "transaction_history_days",
+    "tx_count"
+  ],
+  "shap_overlap_scope": "Recomputed from the original RF grouped ranking and the registered Voting Ensemble permutation-SHAP ranking, top ten each; sample-dependent."
 }
