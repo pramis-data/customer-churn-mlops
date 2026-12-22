@@ -10,6 +10,10 @@
     "psi_non_negative": true,
     "comparison_has_two_models": true
   },
+  "source_of_truth": "evidence/final_model_comparison/12_final_test_prediction_evidence.csv",
+  "source_git_blob_sha": "ab325799893401708b1db484b37eb0150c1a18fb",
+  "reconciliation_date": "2026-12-22",
+  "note": "Metrics recomputed from archived final test scores. Historical non-metric checks/15 pytest results are not a new CI replay.",
   "manual_test_metrics": {
     "threshold": 0.5,
     "accuracy": 0.9464027295101881,
@@ -18,18 +22,28 @@
     "recall_churn": 0.8463706835799859,
     "f1_churn": 0.7396079236374833,
     "roc_auc": 0.9654362142124193,
-    "average_precision": 0.8426263904730471,
-    "log_loss": 0.23032879126441302
+    "average_precision": 0.8426263904730458,
+    "log_loss": 0.2303287912644113,
+    "brier_score": 0.058799445254301495,
+    "tn": 82389,
+    "fp": 3766,
+    "fn": 1308,
+    "tp": 7206
   },
   "automl_test_metrics": {
     "threshold": 0.5,
-    "accuracy": 0.9701380599773949,
-    "balanced_accuracy": 0.8813456899080025,
-    "precision_churn": 0.880299585395212,
-    "recall_churn": 0.7730796335447498,
-    "f1_churn": 0.8232130573447565,
-    "roc_auc": 0.975722977010408,
-    "average_precision": 0.8913885167956462,
-    "log_loss": 0.08963062933917038
+    "accuracy": 0.9700641181379333,
+    "balanced_accuracy": 0.8783413601363403,
+    "precision_churn": 0.885241454150841,
+    "recall_churn": 0.7665022316185107,
+    "f1_churn": 0.8216039279869067,
+    "roc_auc": 0.9759427954110874,
+    "average_precision": 0.8921715832698499,
+    "log_loss": 0.09163355480845545,
+    "brier_score": 0.02379657893781508,
+    "tn": 85309,
+    "fp": 846,
+    "fn": 1988,
+    "tp": 6526
   }
 }

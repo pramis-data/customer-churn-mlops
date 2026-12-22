@@ -1,4 +1,4 @@
 scenario,recommended_model,recommended_threshold,expected_net_profit,customers_contacted,contact_rate,churn_capture_rate,campaign_precision,threshold_selection_source
-conservative,Azure AutoML selected model,1.0,0.0,0,0.0,0.0,,same_test_exploratory
-expected,Azure AutoML selected model,0.33,99822.50000000003,8326,0.08794853647973465,0.8178294573643411,0.8362959404275763,same_test_exploratory
-optimistic,Azure AutoML selected model,0.14,316359.99999999994,10162,0.10734242465854715,0.8649283533004464,0.7246604999015942,same_test_exploratory
+conservative,Random Forest,1,0,0,0,0,,same_test_exploratory
+expected,Azure AutoML selected model,0.33,100032.5,8284,0.08750488544296443,0.8171247357293869,0.8398116851762434,same_test_exploratory
+optimistic,Azure AutoML selected model,0.15,317097.99999999994,9982,0.10544106307238905,0.8634014564247122,0.7364255660188339,same_test_exploratory
