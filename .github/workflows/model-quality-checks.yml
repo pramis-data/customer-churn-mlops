@@ -68,6 +68,13 @@ jobs:
             --bootstrap test-results/profit-bootstrap-replay.csv \
             > test-results/journal-verification.json
 
+      - name: Reproduce predictive bootstrap intervals
+        run: |
+          python scripts/reproduce_predictive_bootstrap.py \
+            evidence/final_model_comparison/12_final_test_prediction_evidence.csv \
+            --reference evidence/final_model_comparison/16_bootstrap_confidence_intervals.csv \
+            --out test-results/predictive-bootstrap-replay.csv
+
       - name: Run repository evidence validation
         run: |
           python scripts/validate_evidence.py
@@ -83,6 +90,7 @@ jobs:
             test-results/ci_summary_recomputed.json
             test-results/journal-replay/
             test-results/profit-bootstrap-replay.csv
+            test-results/predictive-bootstrap-replay.csv
             test-results/journal-verification.json
           if-no-files-found: warn
           retention-days: 30
