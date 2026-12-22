@@ -1,0 +1,20 @@
+{
+  "n": 94669,
+  "source": "evidence/final_model_comparison/12_final_test_prediction_evidence.csv",
+  "models": {
+    "Random Forest": {
+      "brier": 0.05879944525430357,
+      "log_loss": 0.23032879126441302,
+      "ece": 0.1395540041125677,
+      "mean_probability": 0.22948840713784613,
+      "observed_prevalence": 0.08993440302527754
+    },
+    "Voting Ensemble": {
+      "brier": 0.023796578937814353,
+      "log_loss": 0.09163355480845828,
+      "ece": 0.006914224213121107,
+      "mean_probability": 0.09100742520948686,
+      "observed_prevalence": 0.08993440302527754
+    }
+  }
+}

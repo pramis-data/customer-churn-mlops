@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import argparse
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -13,9 +15,13 @@ sys.path.insert(0, str(ROOT))
 
 from src.data_validation import validate_prediction_frame
 from src.evaluation import classification_metrics
+from sklearn.metrics import brier_score_loss, confusion_matrix
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, default=ROOT / "test-results/ci_summary_recomputed.json")
+    args = parser.parse_args()
     evidence_root = ROOT / "evidence"
 
     prediction_file = (
@@ -55,7 +61,16 @@ def main() -> None:
         predictions["automl_probability"],
     )
 
+    for metrics, prefix in ((manual_metrics,"manual"),(automl_metrics,"automl")):
+        y = predictions["actual_class"]
+        p = predictions[f"{prefix}_probability"]
+        tn, fp, fn, tp = map(int, confusion_matrix(y,p>=.5,labels=[0,1]).ravel())
+        metrics.update(brier_score=float(brier_score_loss(y,p)),tn=tn,fp=fp,fn=fn,tp=tp)
+    raw=prediction_file.read_bytes()
+    sha=hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()
+
     checks = {
+        "source_blob_matches": sha == "ab325799893401708b1db484b37eb0150c1a18fb",
         "prediction_rows_equal_94669": len(predictions) == 94669,
         "manual_roc_auc_gate": manual_metrics["roc_auc"] >= 0.90,
         "automl_roc_auc_gate": automl_metrics["roc_auc"] >= 0.90,
@@ -72,17 +87,21 @@ def main() -> None:
         "psi_non_negative": bool(
             (drift["psi"].dropna() >= 0).all()
         ),
-        "comparison_has_two_models": len(comparison) == 2,
+        "comparison_has_two_models": set(comparison["model"]) == {"Random Forest","Azure AutoML Voting Ensemble"} and len(comparison)==2,
     }
 
     summary = {
         "all_checks_passed": all(checks.values()),
         "checks": checks,
+        "source_of_truth": str(prediction_file.relative_to(ROOT)),
+        "source_git_blob_sha": sha,
+        "scope": "Recomputed final score metrics; overlap and drift gates inspect saved aggregate evidence, not raw customer data.",
         "manual_test_metrics": manual_metrics,
         "automl_test_metrics": automl_metrics,
     }
 
-    output_path = evidence_root / "ci_summary.json"
+    output_path = args.output
+    output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(
         json.dumps(summary, indent=2),
         encoding="utf-8",

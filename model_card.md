@@ -39,15 +39,15 @@ The models should not be used to make decisions about credit, employment, insura
 
 ## Explainability
 
-Global and local SHAP analyses were produced for the manual and AutoML workflows. Seven of the top ten grouped features overlapped between the two explanation sets. Important themes included payment method, transaction history, renewal behaviour, recency and activity.
+Global and local SHAP analyses were produced for the manual and AutoML workflows. Eight of the top ten features overlap between the saved Random Forest grouped ranking and the registered Voting Ensemble permutation-SHAP ranking (80%; sample-dependent). The earlier seven-feature overlap referred to the XGBoost proxy and is superseded. Important themes included payment method, transaction history, renewal behaviour, recency and activity.
 
 ## Profit-aware use
 
-Under the central illustrative scenario, Azure AutoML achieved the highest estimated net profit at a probability threshold of 0.33. These values depend on assumed customer value, intervention effectiveness and campaign cost. They are sensitivity results rather than guaranteed profit.
+Under the central illustrative scenario, Azure AutoML achieved the highest estimated net profit at a probability threshold of 0.33 on the same test archive (post-selected, retrospective). These values depend on assumed customer value, intervention effectiveness and campaign cost. They are sensitivity results rather than guaranteed profit.
 
 ## Drift monitoring
 
-Observed train, validation and test feature distributions were stable. A severe synthetic covariate-drift stress test triggered feature, prediction and performance alerts. Monitoring thresholds used in the project were:
+Observed train, validation and test feature distributions were stable. A severe synthetic covariate-drift stress test triggered feature, prediction and performance alerts for the Random Forest only; the Voting Ensemble was not rescored under shift. Monitoring thresholds used in the project were:
 
 - PSI below 0.10: stable
 - PSI from 0.10 to below 0.25: warning
