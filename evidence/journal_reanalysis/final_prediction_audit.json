@@ -1,0 +1,114 @@
+{
+  "rows": 94669,
+  "churn": 8514,
+  "source_git_blob_sha": "ab325799893401708b1db484b37eb0150c1a18fb",
+  "metrics": [
+    {
+      "threshold": 0.5,
+      "accuracy": 0.9464027295101881,
+      "balanced_accuracy": 0.9013293845037066,
+      "precision_churn": 0.6567626686110098,
+      "recall_churn": 0.8463706835799859,
+      "f1_churn": 0.7396079236374833,
+      "roc_auc": 0.9654362142124193,
+      "average_precision": 0.8426263904730458,
+      "log_loss": 0.2303287912644113,
+      "brier_score": 0.058799445254301495,
+      "tn": 82389,
+      "fp": 3766,
+      "fn": 1308,
+      "tp": 7206
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.9700641181379333,
+      "balanced_accuracy": 0.8783413601363403,
+      "precision_churn": 0.885241454150841,
+      "recall_churn": 0.7665022316185107,
+      "f1_churn": 0.8216039279869067,
+      "roc_auc": 0.9759427954110874,
+      "average_precision": 0.8921715832698499,
+      "log_loss": 0.09163355480845545,
+      "brier_score": 0.02379657893781508,
+      "tn": 85309,
+      "fp": 846,
+      "fn": 1988,
+      "tp": 6526
+    }
+  ],
+  "paired_error": {
+    "rf_only_correct": 799,
+    "ensemble_only_correct": 3039
+  },
+  "brier_RF_minus_ensemble": 0.035002866316490654,
+  "brier_normal_approx_interval": [
+    0.03432602531788208,
+    0.03567970731509923
+  ],
+  "ece": {
+    "Random Forest": {
+      "5": 0.1395540041125684,
+      "10": 0.13955400411256771,
+      "20": 0.1395540041125688
+    },
+    "Voting Ensemble": {
+      "5": 0.006674292055562648,
+      "10": 0.006914224213121106,
+      "20": 0.006964799156850186
+    }
+  },
+  "profit": {
+    "expected": {
+      "evaluation_dataset": "test_exploratory",
+      "model": "Azure AutoML selected model",
+      "scenario": "expected",
+      "threshold": 0.33,
+      "sample_size": 94669,
+      "total_churners": 8514,
+      "customers_contacted": 8284,
+      "contact_rate": 0.08750488544296443,
+      "true_churners_contacted": 6957,
+      "false_interventions": 1327,
+      "missed_churners": 1557,
+      "true_nonchurners_not_contacted": 84828,
+      "campaign_precision": 0.8398116851762434,
+      "churn_capture_rate": 0.8171247357293869,
+      "expected_retained_customers": 1391.4,
+      "expected_retained_value": 166968,
+      "contact_cost": 66272,
+      "false_positive_cost": 663.5,
+      "fixed_campaign_cost": 0,
+      "total_campaign_cost": 66935.5,
+      "net_profit": 100032.5,
+      "roi": 1.4944610856720275,
+      "profit_per_contacted_customer": 12.075386286817963,
+      "profit_per_1000_customers": 1056.6552937075496
+    },
+    "optimistic": {
+      "evaluation_dataset": "test_exploratory",
+      "model": "Azure AutoML selected model",
+      "scenario": "optimistic",
+      "threshold": 0.15,
+      "sample_size": 94669,
+      "total_churners": 8514,
+      "customers_contacted": 9982,
+      "contact_rate": 0.10544106307238905,
+      "true_churners_contacted": 7351,
+      "false_interventions": 2631,
+      "missed_churners": 1163,
+      "true_nonchurners_not_contacted": 83524,
+      "campaign_precision": 0.7364255660188339,
+      "churn_capture_rate": 0.8634014564247122,
+      "expected_retained_customers": 2205.2999999999997,
+      "expected_retained_value": 396953.99999999994,
+      "contact_cost": 79856,
+      "false_positive_cost": 0,
+      "fixed_campaign_cost": 0,
+      "total_campaign_cost": 79856,
+      "net_profit": 317097.99999999994,
+      "roi": 3.970872570627128,
+      "profit_per_contacted_customer": 31.766980565017025,
+      "profit_per_1000_customers": 3349.5442013753177
+    }
+  }
+}

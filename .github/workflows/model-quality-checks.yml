@@ -35,6 +35,29 @@ jobs:
           mkdir -p test-results
           pytest -q --junitxml=test-results/pytest-results.xml
 
+      - name: Recompute journal probability and threshold stability on full test archive
+        run: |
+          python scripts/journal_profit_crossfit_reanalysis.py \
+            --predictions evidence/final_model_comparison/12_final_test_prediction_evidence.csv \
+            --output_dir evidence/journal_reanalysis/recomputed
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import pandas as pd
+          path=Path('evidence/journal_reanalysis/recomputed')
+          a=pd.read_csv(path/'five_seed_crossfit_summary.csv')
+          v=a[(a.model=='Voting Ensemble') & (a.scenario=='expected')]
+          assert len(v)==5 and abs(v.crossfit_gbp.mean()-99967)<.01, v.to_string()
+          assert v.crossfit_gbp.min()==99951 and v.crossfit_gbp.max()==99989.5
+          assert (v.same_test_optimised_threshold==.33).all()
+          assert (v.same_test_optimised_gbp.round(2)==100032.50).all()
+          b=json.loads((path/'probability_quality.json').read_text())
+          assert b['n']==94669
+          assert abs(b['models']['Voting Ensemble']['brier']-0.02379657894)<1e-9
+          assert abs(b['models']['Random Forest']['brier']-0.05879944525)<1e-9
+          print('JOURNAL ARCHIVE REPLAY VALIDATED: 94,669 predictions, five seeds, five folds')
+          PY
+
       - name: Run repository evidence validation
         run: |
           python scripts/validate_evidence.py
@@ -47,5 +70,6 @@ jobs:
           path: |
             test-results/pytest-results.xml
             evidence/ci_summary.json
+            evidence/journal_reanalysis/recomputed/
           if-no-files-found: warn
           retention-days: 30
