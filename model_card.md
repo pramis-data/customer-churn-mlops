@@ -9,7 +9,7 @@
 
 ## Intended use
 
-The models estimate customer-churn risk to support prioritisation of retention activity. Predictions are advisory and should be combined with business rules, campaign capacity and human oversight.
+The research models are evaluated retrospectively on archived churn labels and scores, to illustrate the prioritisation of retention activity. They have not been validated for prospective pre-expiry forecasting or customer-level intervention. Operational use requires independently validated prediction-time features, prospective evaluation, business rules, capacity and human oversight.
 
 ## Out-of-scope use
 
@@ -24,7 +24,7 @@ The models should not be used to make decisions about credit, employment, insura
 - Test churn rate: approximately 8.99%
 - Customer overlap between training, validation and test: zero
 
-## Final test performance
+## Retrospective random-split test performance
 
 | Metric | Random Forest | Azure AutoML Voting Ensemble |
 |---|---:|---:|
@@ -66,6 +66,8 @@ Review or retraining should be considered when one or more of the following occu
 
 ## Risks and limitations
 
+- The fixed 31 March cutoff does not establish availability before each customer's actual expiry. See [the temporal validity diagnostics](evidence/temporal_audit/README.md): candidate anchors are sparse and an earlier-cutoff Random Forest diagnostic has substantially lower performance with much less available history. Actual leakage and prospective validity remain unresolved. Passing archival CI does not clear this risk.
+
 - Historical behaviour may not represent future populations.
 - A fixed 0.50 threshold may not be operationally optimal.
 - Synthetic drift does not reproduce concept drift.
@@ -75,7 +77,7 @@ Review or retraining should be considered when one or more of the following occu
 
 ## Human oversight
 
-Campaign owners should review the selected threshold, capacity, false-positive cost and customer-treatment policy before using predictions operationally.
+If a future prospective validation establishes suitability, campaign owners should review the selected threshold, capacity, false-positive cost and customer-treatment policy before considering operational use.
 
 
 The primary AutoML explanation uses model-agnostic permutation SHAP for the complete Voting Ensemble. Earlier XGBoost SHAP evidence is supplementary only.
