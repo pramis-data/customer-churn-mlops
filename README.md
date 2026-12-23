@@ -1,5 +1,7 @@
 # Explainable AutoML Customer-Churn MLOps Project
 
+See the [Azure training evidence](evidence/azure_training/README.md) for the search settings, all 20 validation scores, five ensemble weights and a correction about the two historical Random Forest PSI exports.
+
 ## Project overview
 
 This repository contains the reproducibility, testing and CI/CD evidence for an MSc Data Science project comparing a manually engineered Random Forest pipeline with an Azure AutoML churn model.

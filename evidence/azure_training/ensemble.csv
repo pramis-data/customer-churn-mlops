@@ -1,0 +1,6 @@
+position,preprocessor,algorithm,weight
+1,MaxAbsScaler,LightGBM,0.06666666666666667
+2,StandardScalerWrapper,RandomForest,0.06666666666666667
+3,StandardScalerWrapper,XGBoostClassifier,0.06666666666666667
+4,MaxAbsScaler,XGBoostClassifier,0.6666666666666666
+5,MaxAbsScaler,LightGBM,0.13333333333333333
