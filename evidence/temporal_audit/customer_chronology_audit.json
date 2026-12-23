@@ -1,0 +1,77 @@
+{
+  "audit_type": "exploratory candidate-expiry chronology diagnostic; not authoritative label reconstruction",
+  "cutoff": "2017-03-31",
+  "labelled_customers": 946686,
+  "churners": 85147,
+  "renewals": 861539,
+  "labelled_transaction_rows_with_invalid_date": 0,
+  "labelled_transaction_rows_after_cutoff_excluded": 0,
+  "labelled_log_rows_with_invalid_date": 0,
+  "labelled_log_rows_after_cutoff_excluded": 0,
+  "raw_log_rows_scanned": 18396362,
+  "candidate_anchor_definition": "Distinct March expiry dates on non-cancel transactions made on/before their stated expiry and on/before March 31; examine only users with exactly one distinct candidate date.",
+  "no_candidate_march_expiry": {
+    "all": 932705,
+    "churn_1": 81352,
+    "renewal_0": 851353
+  },
+  "multiple_candidate_march_expiries": {
+    "all": 748,
+    "churn_1": 301,
+    "renewal_0": 447
+  },
+  "single_candidate_march_expiry": {
+    "all": 13233,
+    "churn_1": 3494,
+    "renewal_0": 9739
+  },
+  "single_candidate_before_march31": {
+    "all": 2826,
+    "churn_1": 1986,
+    "renewal_0": 840
+  },
+  "single_candidate_on_march31": {
+    "all": 10407,
+    "churn_1": 1508,
+    "renewal_0": 8899
+  },
+  "post_candidate_transaction_by_cutoff": {
+    "all": 1053,
+    "churn_1": 578,
+    "renewal_0": 475
+  },
+  "post_candidate_potential_subscription_extension_by_cutoff": {
+    "all": 1044,
+    "churn_1": 570,
+    "renewal_0": 474
+  },
+  "post_candidate_activity_by_cutoff": {
+    "all": 2360,
+    "churn_1": 1633,
+    "renewal_0": 727
+  },
+  "post_candidate_transaction_or_activity_by_cutoff": {
+    "all": 2416,
+    "churn_1": 1654,
+    "renewal_0": 762
+  },
+  "same_day_candidate_transaction": {
+    "all": 1300,
+    "churn_1": 473,
+    "renewal_0": 827
+  },
+  "same_day_candidate_activity": {
+    "all": 7720,
+    "churn_1": 2105,
+    "renewal_0": 5615
+  },
+  "post_candidate_activity_rows": 21852,
+  "limitations": [
+    "March expiry dates recorded in transactions are candidate anchors, not the competition's documented exact per-customer label anchor.",
+    "Users with zero or multiple candidate dates are not assigned an anchor; no leakage-free claim can be made for them from this report.",
+    "A post-candidate event may overlap the target window, but the date alone does not establish actual leakage or causality.",
+    "Potential extension is a diagnostic proxy (non-cancel, positive plan length, later expiry), not a validated Kaggle renewal.",
+    "Same-day ordering cannot be resolved from dates alone.",
+    "No model has been retrained, labels regenerated or performance reassessed."
+  ]
+}
