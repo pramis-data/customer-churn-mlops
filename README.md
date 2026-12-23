@@ -97,7 +97,7 @@ GitHub Actions runs on pushes and pull requests to `main`. It installs Python 3.
 
 ## Data governance
 
-Raw customer-level datasets, saved production models, Azure configuration files and secrets are excluded from version control. Only anonymised aggregate evidence and prediction outputs required for reproducibility are included.
+Raw customer-level datasets, saved production models, Azure configuration files and secrets are excluded from version control. The repository contains selected aggregate evidence and archived prediction outputs without a customer identifier column. Author confirmation of redistribution permission for existing derived artefacts remains a release gate.
 
 ## Important limitations
 
@@ -116,3 +116,7 @@ The final 94,669-row test archive is the source of truth: `evidence/final_model_
 
 
 The release candidate additionally freezes all companion replay outputs, tests every value in the 606-row profit grid against the original score archive, replays the 300-draw fixed-threshold profit bootstrap and all six predictive bootstrap intervals in CI, and distinguishes newly computed scores from historical source-run outputs. See [the journal audit](JOURNAL_AUDIT_2026-12-22.md) and [release candidate](JOURNAL_RELEASE_CANDIDATE.md). The final executed manual comparison notebook, original raw customer assets, ethics/redistribution confirmation and manuscript author sign-off remain author-controlled; do not infer full end-to-end retraining or publication approval.
+
+## Temporal validity diagnostics (23 December 2026)
+
+The original scores above are retrospective archive results, not demonstrated prospective pre-expiry forecasting. A new author-run [chronology and cutoff sensitivity audit](evidence/temporal_audit/README.md) found 2,416 customers with transactions or activity after a single candidate March expiry by the fixed 31 March cutoff; the candidate anchor is not authoritative and coverage is only 1.40% of the labelled cohort. A new 17-feature Random Forest diagnostic has held-out ROC-AUC 0.6723 at the 28 February cutoff versus 0.9692 at 31 March. February has zero listening history and limited transaction history, so this comparison does not isolate leakage. Both diagnostics and their aggregate JSON are preserved, with consistency and synthetic-input tests included in the existing pytest CI. The earlier 29-feature/AutoML archive is unchanged. CI does not re-run the raw-data experiments or establish temporal validity. No customer identifiers or additional row-level data are included in this update. See the audit for local reproduction instructions and release conditions.
