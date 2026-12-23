@@ -1,0 +1,55 @@
+{
+  "parent_job": "automl-riyadh-safe-v3-rai-01",
+  "best_child": "automl-riyadh-safe-v3-rai-01_18",
+  "compute": "Serverless",
+  "instance_type": "Standard_E4ds_v4",
+  "instance_count": 1,
+  "duration": "01:24:39.6704144",
+  "trainingData": "customer-retention-train-safe-v3/versions/1",
+  "validationData": "customer-retention-validation-safe-v3/versions/1",
+  "taskType": "Classification",
+  "targetColumnName": "is_churn",
+  "positiveLabel": "1",
+  "primaryMetric": "AUCWeighted",
+  "limitSettings": {
+    "maxTrials": 20,
+    "trialTimeout": "PT59M",
+    "timeout": "PT6H",
+    "maxConcurrentTrials": 2,
+    "maxNodes": 1,
+    "maxCoresPerTrial": -1,
+    "exitScore": null,
+    "enableEarlyTermination": true,
+    "sweepTrials": 0,
+    "sweepConcurrentTrials": 0
+  },
+  "nCrossValidations": null,
+  "testData": null,
+  "featurizationSettings": {
+    "datasetLanguage": null,
+    "mode": "Custom",
+    "blockedTransformers": [],
+    "columnNameAndTypes": {
+      "city": "Categorical",
+      "gender": "Categorical",
+      "registered_via": "Categorical",
+      "latest_payment_method": "Categorical"
+    },
+    "transformerParams": {
+      "Imputer": []
+    },
+    "enableDnnFeaturization": false
+  },
+  "trainingSettings": {
+    "enableOnnxCompatibleModels": false,
+    "stackEnsembleSettings": null,
+    "enableStackEnsemble": true,
+    "enableVoteEnsemble": true,
+    "ensembleModelDownloadTimeout": "PT5M",
+    "enableModelExplainability": true,
+    "enableDnnTraining": false,
+    "trainingMode": "Auto",
+    "allowedTrainingAlgorithms": [],
+    "blockedTrainingAlgorithms": []
+  }
+}
