@@ -2,6 +2,12 @@
 
 See the [Azure training evidence](evidence/azure_training/README.md) for the search settings, all 20 validation scores, five ensemble weights and a correction about the two historical Random Forest PSI exports.
 
+## Author and citation
+
+Pramis Adhikari · [ORCID 0009-0000-0557-3172](https://orcid.org/0009-0000-0557-3172)
+
+To cite this software, use [CITATION.cff](CITATION.cff) and include the commit you used.
+
 ## Project overview
 
 This repository contains the reproducibility, testing and CI/CD evidence for an MSc Data Science project comparing a manually engineered Random Forest pipeline with an Azure AutoML churn model.

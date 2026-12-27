@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this software if you use it in your research."
+title: "Explainable AutoML Customer Churn Prediction and MLOps Pipeline"
+type: software
+authors:
+  - family-names: Adhikari
+    given-names: Pramis
+    orcid: "https://orcid.org/0009-0000-0557-3172"
+repository-code: "https://github.com/pramis-data/customer-churn-mlops"
